@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Projetos e repositórios compartilhados pela comunidade Conexão TI para alunos de ADS, Sistemas e Redes." />
+  <title>Projetos — Conexão TI</title>
+
+  <!-- Favicons -->
+  <link rel="icon" href="img/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/scripts/transitions.js" defer></script>
+  <script src="js/scripts/cursor.js" defer></script>
+  <script src="js/dados/projetos-dados.js"></script>
+</head>
+
+<body>
+  <div class="bg-space" aria-hidden="true">
+    <div class="bg-space__stars bg-space__stars--far"></div>
+    <div class="bg-space__stars bg-space__stars--near"></div>
+    <div class="bg-space__horizon"></div>
+  </div>
+  <div class="position-relative" style="z-index: 1;">
+
+    <nav class="nav-header py-3" aria-label="Navegação principal">
+      <div class="container d-flex align-items-center justify-content-between">
+        <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+          <img src="img/logo-128.png" alt="Logo Conexão TI" width="34" height="34"
+            style="border-radius: 50%; object-fit: contain;" />
+          <span style="font-family: var(--font-title); font-weight: 700; font-size: 1.15rem; color: #fff;">Conexão
+            TI</span>
+        </a>
+
+        <div class="nav-links d-none d-xl-flex align-items-center gap-2">
+          <div class="dropdown">
+            <button class="nav-menu-btn dropdown-toggle active" type="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              Comunidade
+            </button>
+            <ul class="dropdown-menu nav-dropdown">
+              <li><a class="dropdown-item" href="index.html#redes"><i class="bi bi-broadcast-pin"
+                    aria-hidden="true"></i>Nossas Redes</a></li>
+              <li><a class="dropdown-item" href="index.html#posts"><i class="bi bi-stars"
+                    aria-hidden="true"></i>Destaques &amp; Posts</a></li>
+              <li><a class="dropdown-item" href="adms.html"><i class="bi bi-people" aria-hidden="true"></i>ADMs</a></li>
+              <li><a class="dropdown-item active" href="projetos.html" aria-current="page"><i class="bi bi-diagram-3"
+                    aria-hidden="true"></i>Projetos</a></li>
+              <li><a class="dropdown-item" href="duvidas.html"><i class="bi bi-patch-question"
+                    aria-hidden="true"></i>Dúvidas</a></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="nav-menu-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Estudos
+            </button>
+            <ul class="dropdown-menu nav-dropdown">
+              <li><a class="dropdown-item" href="biblioteca.html"><i class="bi bi-journal-bookmark"
+                    aria-hidden="true"></i>Biblioteca</a></li>
+              <li><a class="dropdown-item" href="cursos.html"><i class="bi bi-mortarboard" aria-hidden="true"></i>Cursos
+                  de graduação</a></li>
+              <li><a class="dropdown-item" href="cursos-complementares.html"><i class="bi bi-laptop"
+                    aria-hidden="true"></i>Cursos livres</a></li>
+              <li><a class="dropdown-item" href="calendario.html"><i class="bi bi-calendar3"
+                    aria-hidden="true"></i>Calendário</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="https://www.instagram.com/conexaoti_/" target="_blank" rel="noopener"
+            class="btn-cta-secondary py-2 px-3 d-none d-sm-inline-flex" style="font-size: 0.85rem;"
+            aria-label="Instagram oficial da Conexão TI">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="https://www.linkedin.com/company/conex%C3%A3o-ti/home/" target="_blank" rel="noopener"
+            class="btn-cta-secondary py-2 px-3 d-none d-sm-inline-flex" style="font-size: 0.85rem;"
+            aria-label="LinkedIn oficial da Conexão TI">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="https://discord.gg/K5qquv4TfA" target="_blank" rel="noopener"
+            class="btn-cta-secondary py-2 px-3 d-none d-sm-inline-flex" style="font-size: 0.85rem;"
+            aria-label="Discord da comunidade Conexão TI">
+            <i class="bi bi-discord"></i>
+          </a>
+          <a href="index.html#redes" class="btn-cta-primary py-2 px-3 d-none d-sm-inline-flex"
+            style="font-size: 0.85rem;">
+            <span>Fazer Parte</span> <i class="bi bi-arrow-right-short"></i>
+          </a>
+          <button class="btn-cta-secondary py-2 px-3 d-xl-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false"
+            aria-label="Abrir menu de navegação">
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="collapse d-xl-none nav-mobile" id="navMenu">
+        <div class="container d-flex flex-column gap-2 pb-2">
+          <span class="nav-mobile__label">Comunidade</span>
+          <a href="index.html#redes" class="text-decoration-none text-secondary small fw-semibold py-1">Nossas Redes</a>
+          <a href="index.html#posts" class="text-decoration-none text-secondary small fw-semibold py-1">Destaques &amp;
+            Posts</a>
+          <a href="adms.html" class="text-decoration-none text-secondary small fw-semibold py-1">ADMs</a>
+          <a href="projetos.html" class="text-decoration-none text-primary small fw-semibold py-1 active"
+            aria-current="page">Projetos</a>
+          <a href="duvidas.html" class="text-decoration-none text-secondary small fw-semibold py-1">Dúvidas</a>
+          <span class="nav-mobile__label">Estudos</span>
+          <a href="biblioteca.html" class="text-decoration-none text-secondary small fw-semibold py-1">Biblioteca</a>
+          <a href="cursos.html" class="text-decoration-none text-secondary small fw-semibold py-1">Cursos de
+            graduação</a>
+          <a href="cursos-complementares.html" class="text-decoration-none text-secondary small fw-semibold py-1">Cursos
+            livres</a>
+          <a href="calendario.html" class="text-decoration-none text-secondary small fw-semibold py-1">Calendário</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+
+      <header class="container py-5 text-center" data-od-id="welcome">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="section-eyebrow mb-3">
+              <span class="section-eyebrow__num">01</span>
+              <span class="section-eyebrow__line"></span>
+              <span>Colabore</span>
+            </div>
+            <h1 class="hero-title-gradient" style="font-size: clamp(2rem, 4vw, 3rem);">
+              Projetos Compartilhados
+            </h1>
+            <p class="hero-subtitle mb-4">
+              Repositórios, ferramentas e iniciativas construídas pela comunidade. Cada projeto é aberto e pode ser
+              contribuído diretamente no GitHub.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <h2 class="section-eyebrow mb-3">
+        <span class="section-eyebrow__num">02</span>
+        <span class="section-eyebrow__line"></span>
+        <span>Repositórios da comunidade</span>
+      </h2>
+
+      <main class="row row-cols-1 row-cols-md-2 row-cols-lg-3 justify-content-center g-4 pb-5 pt-2" id="grid"
+        data-od-id="projetos-grid">
+        <p class="empty-msg col-12" id="empty" hidden>Nenhum projeto encontrado.</p>
+      </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p class="site-footer__message">Ninguém aprende tecnologia sozinho. Aqui, o conhecimento circula.</p>
+        <p class="site-footer__meta">Conexão TI · © 2026 · Feito de alunos para alunos</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function renderProjetos() {
+      const grid = document.getElementById('grid');
+      const empty = document.getElementById('empty');
+      if (!grid || typeof projetosDados === 'undefined') return;
+
+      function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value).replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        }[char]));
+      }
+
+      projetosDados.forEach((p) => {
+        const github = escapeHtml(p.github || '#');
+        const titulo = escapeHtml(p.titulo);
+        const col = document.createElement('div');
+        col.className = 'col';
+        col.innerHTML =
+          '<div class="card-surface p-0 h-100 d-flex flex-column overflow-hidden">' +
+          '<a href="' + github + '" target="_blank" rel="noopener" aria-label="Ver projeto no GitHub">' +
+          '<img src="' + escapeHtml(p.capa) + '" alt="Capa do projeto ' + titulo + '" class="w-100" style="height:220px;object-fit:cover;border-bottom:1px solid var(--border)" loading="lazy">' +
+          '</a>' +
+          '<div class="p-4 flex-grow-1 d-flex flex-column">' +
+          '<h3 class="section-label mb-2" style="font-family:\'Space Grotesk\',sans-serif;font-weight:600;font-size:1.1rem;line-height:1.2;">' + titulo + '</h3>' +
+          '<p class="text-muted mb-3" style="font-size:0.9rem;line-height:1.5;">' + escapeHtml(p.descricao) + '</p>' +
+          '<a class="btn btn-ghost btn-sm w-100 mt-auto" href="' + github + '" target="_blank" rel="noopener">' +
+          '<i class="bi bi-github me-1"></i>Ver no GitHub</a>' +
+          '</div>' +
+          '</div>';
+        grid.appendChild(col);
+      });
+      if (empty) empty.hidden = true;
+    })();
+  </script>
+</body>
+
+</html>
