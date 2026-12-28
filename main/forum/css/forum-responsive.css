@@ -1,0 +1,33 @@
+/* Tablet: menos colunas secundárias. */
+@media (max-width: 991px) {
+  .f-topics th:nth-child(4), .f-topics td:nth-child(4) { display: none; }
+  .f-post { grid-template-columns: 140px minmax(0, 1fr); }
+}
+
+/* Celular: menu compacto, linhas empilhadas e mensagens na vertical. */
+@media (max-width: 767px) {
+  body { font-size: 15px; }
+  .f-menu { width: 100%; }
+  .f-menu summary { display: list-item; padding: 8px 0; }
+  .f-menu nav { flex-direction: column; align-items: flex-start; gap: 0; }
+  .f-menu nav a { padding: 8px 0; }
+  .f-search, .f-search input { width: 100%; }
+  .f-search input { flex: 1; width: auto; }
+
+  .f-table thead { display: none; }
+  .f-table, .f-table tbody, .f-table tr, .f-table td { display: block; }
+  .f-table tr { border-bottom: 1px solid var(--f-border); padding: 6px 0; }
+  .f-table td { border: 0; padding: 2px 12px; }
+  .f-table td:not(:first-child)::before { content: attr(data-label) ": "; color: var(--f-muted); font-size: 0.8rem; }
+  .f-table td:not(:first-child) > div { display: inline; }
+  .f-table td[data-label="Autor"], .f-table td[data-label="Visualizações"] { display: none; }
+
+  .f-post { grid-template-columns: 1fr; }
+  .f-author { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-right: 0; border-bottom: 1px solid var(--f-border); }
+  .f-author .f-avatar { width: 36px; height: 36px; font-size: 1rem; margin: 0; }
+
+  /* Alvos de toque e campos sem zoom automático. */
+  input, select, textarea { font-size: 16px; min-height: 40px; }
+  .f-btn, .f-tool { min-height: 40px; }
+  .f-form { max-width: none; }
+}
