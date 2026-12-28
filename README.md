@@ -83,12 +83,12 @@ O projeto é 100% estático — pode ser hospedado em qualquer lugar: GitHub Pag
 ### Para a coordenação (configuração)
 A biblioteca usa a API do Google Drive para listar as pastas e os arquivos reais. Para ativar:
 
-1. Copie `main/js/config.js.example` para `main/js/config.js`
+1. Copie `main/js/scripts/config.js.example` para `main/js/scripts/config.js`
 2. Preencha `apiKey` com sua chave do Google Cloud (Drive API v3 habilitada)
 3. O `parentFolderId` já vem com a pasta raiz da Biblioteca Coletiva
 
 ```
-main/js/config.js.example  →  main/js/config.js
+main/js/scripts/config.js.example  →  main/js/scripts/config.js
 ```
 
 > `config.js` não é versionado (fica no `.gitignore`). Sem a chave, a biblioteca continua funcionando: exibe as pastas cadastradas em `main/js/biblioteca-dados.js` com links diretos para o Drive — só não lista os arquivos internos nem a contagem automática.
@@ -112,10 +112,10 @@ O deploy é automático via GitHub. Como o `config.js` não é versionado, ele �
 
 1. Em **Project Settings → Environment Variables**, crie `GOOGLE_DRIVE_API_KEY` com a chave do Drive (marque Production e Preview).
 2. Opcionalmente, defina `GOOGLE_DRIVE_PARENT_FOLDER_ID` para sobrescrever a pasta raiz.
-3. O build já está configurado em `main/vercel.json` (Root Directory = `main`) e no `vercel.json` da raiz (caso o projeto use a raiz do repositório).
+3. O build já está configurado em `main/vercel.json` (Root Directory = `main`).
 4. Faça um **Redeploy** depois de criar ou alterar a variável.
 
-O script `main/scripts/generate-config.js` roda no build e cria `main/js/config.js` com os valores das variáveis. Se a chave não estiver definida, o build continua e a biblioteca usa o fallback.
+O script `main/js/scripts/generate-config.js` roda no build e cria `main/js/scripts/config.js` com os valores das variáveis. Se a chave não estiver definida, um `config.js` existente é mantido, o build continua e a biblioteca usa o fallback.
 
 ---
 
