@@ -7,6 +7,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
+# Next files
+*.next/
+
 # IDE / Editor
 .vscode/
 .idea/
@@ -41,4 +44,4 @@ main/js/scripts/config.js
 # Test files
 /tests/
 
-*alterar.md
+*docs_dev/
