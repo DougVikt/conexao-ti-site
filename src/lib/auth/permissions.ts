@@ -12,6 +12,7 @@ export const ADMIN_MODULES: readonly AdminModule[] = [
   "questions",
   "channels",
   "support",
+  "forum",
 ] as const;
 
 export const ADMIN_ACTIONS = ["create", "update", "delete"] as const;
@@ -49,7 +50,7 @@ export const MODULE_GROUPS: { key: ModuleGroupKey; label: string; modules: Admin
     label: "Estudos",
     modules: ["courses", "complementary_courses", "library"],
   },
-  { key: "comunidade", label: "Comunidade", modules: ["notices", "questions", "support"] },
+  { key: "comunidade", label: "Comunidade", modules: ["notices", "questions", "support", "forum"] },
   // O calendário tem grupo próprio na matriz de permissões (seção 6.5.6.2).
   { key: "geral", label: "Calendário", modules: ["calendar"] },
 ];
@@ -142,6 +143,15 @@ export const MODULES: Record<AdminModule, ModuleDefinition> = {
       "Mensagens de suporte e feedback enviadas pelos membros (qualquer ação libera a leitura; editar = responder/status; excluir = excluir).",
     href: "/admin/suporte",
     icon: "bi-life-preserver",
+    group: "comunidade",
+  },
+  forum: {
+    key: "forum",
+    label: "Fórum",
+    description:
+      "Moderação do fórum: qualquer ação libera o painel, denúncias e histórico; criar = tópicos em fóruns só equipe; editar = moderar, advertir e resolver denúncias; excluir = excluir definitivamente.",
+    href: "/admin/forum",
+    icon: "bi-chat-square-text",
     group: "comunidade",
   },
 };

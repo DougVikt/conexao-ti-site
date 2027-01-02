@@ -21,7 +21,11 @@ export type AdminModule =
   | "team_members"
   | "questions"
   | "channels"
-  | "support";
+  | "support"
+  | "forum";
+export type ForumTopicType = "discussao" | "duvida" | "tutorial" | "material" | "projeto";
+export type ForumNotificationType = "resposta" | "acompanhado";
+export type ForumReportStatus = "aberta" | "resolvida";
 export type ProjectStatus = "em_andamento" | "concluido" | "arquivado";
 export type CalendarEventType = "prova" | "trabalho" | "evento" | "atividade" | "materia" | "outro";
 export type CourseArea = "dev" | "dados" | "infra" | "seguranca" | "gestao";
@@ -42,6 +46,83 @@ type Table<Row, Insert, Update> = {
   Update: Update;
   Relationships: [];
 };
+
+export interface ForumAuthorRow {
+  id: string;
+  full_name: string;
+  avatar_url: string;
+  profile_type: ProfileType;
+  bio: string;
+  signature: string;
+  joined_at: string;
+}
+
+export interface ForumMemberRow extends ForumAuthorRow {
+  total_count: number;
+}
+
+export interface ForumRecentPostRow {
+  post_id: string;
+  topic_id: string;
+  topic_title: string;
+  category_name: string;
+  category_slug: string;
+  created_at: string;
+}
+
+export interface ForumIndexStatRow {
+  category_id: string;
+  topic_count: number;
+  post_count: number;
+  last_post_id: string | null;
+  last_post_topic_id: string | null;
+  last_post_title: string | null;
+  last_post_created_at: string | null;
+  last_post_author_id: string | null;
+}
+
+export interface ForumGlobalStatsRow {
+  members: number;
+  topics: number;
+  posts: number;
+  newest_member_id: string | null;
+  newest_member_name: string | null;
+}
+
+export interface ForumStorageStatusRow {
+  used_bytes: number;
+  limit_bytes: number;
+  percent: number;
+  is_warning: boolean;
+  is_blocked: boolean;
+}
+
+export interface ForumTopicListRow {
+  id: string;
+  category_id: string;
+  category_name: string;
+  category_slug: string;
+  parent_id: string | null;
+  parent_name: string | null;
+  parent_slug: string | null;
+  author_id: string | null;
+  title: string;
+  type: ForumTopicType;
+  is_pinned: boolean;
+  is_locked: boolean;
+  is_solved: boolean;
+  is_hidden: boolean;
+  is_announcement: boolean;
+  moved_from: string | null;
+  moved_from_name: string | null;
+  created_at: string;
+  last_post_id: string | null;
+  last_post_at: string | null;
+  last_post_author_id: string | null;
+  replies: number;
+  tags: string[];
+  total_count: number;
+}
 
 export interface Database {
   public: {
@@ -598,6 +679,207 @@ export interface Database {
           replied_at: string | null;
         }>
       >;
+      forum_profiles: Table<
+        { profile_id: string; bio: string; signature: string; created_at: string; updated_at: string },
+        { profile_id: string; bio?: string; signature?: string },
+        Partial<{ bio: string; signature: string }>
+      >;
+      forum_categories: Table<
+        {
+          id: string;
+          parent_id: string | null;
+          slug: string;
+          name: string;
+          description: string;
+          rules: string;
+          position: number;
+          is_hidden: boolean;
+          is_archived: boolean;
+          staff_only: boolean;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          parent_id?: string | null;
+          slug: string;
+          name: string;
+          description?: string;
+          rules?: string;
+          position?: number;
+          is_hidden?: boolean;
+          is_archived?: boolean;
+          staff_only?: boolean;
+        },
+        Partial<{
+          parent_id: string | null;
+          slug: string;
+          name: string;
+          description: string;
+          rules: string;
+          position: number;
+          is_hidden: boolean;
+          is_archived: boolean;
+          staff_only: boolean;
+        }>
+      >;
+      forum_topics: Table<
+        {
+          id: string;
+          category_id: string;
+          author_id: string | null;
+          title: string;
+          type: ForumTopicType;
+          is_pinned: boolean;
+          is_locked: boolean;
+          is_solved: boolean;
+          is_announcement: boolean;
+          is_hidden: boolean;
+          moved_from: string | null;
+          solved_at: string | null;
+          solved_by: string | null;
+          created_at: string;
+          updated_at: string;
+        },
+        {
+          id?: string;
+          category_id: string;
+          author_id?: string | null;
+          title: string;
+          type?: ForumTopicType;
+          is_pinned?: boolean;
+          is_locked?: boolean;
+          is_solved?: boolean;
+          is_announcement?: boolean;
+          is_hidden?: boolean;
+          moved_from?: string | null;
+          solved_at?: string | null;
+          solved_by?: string | null;
+        },
+        Partial<{
+          category_id: string;
+          title: string;
+          type: ForumTopicType;
+          is_pinned: boolean;
+          is_locked: boolean;
+          is_solved: boolean;
+          is_announcement: boolean;
+          is_hidden: boolean;
+          moved_from: string | null;
+          solved_at: string | null;
+          solved_by: string | null;
+        }>
+      >;
+      forum_posts: Table<
+        {
+          id: string;
+          topic_id: string;
+          author_id: string | null;
+          body: string;
+          reply_to: string | null;
+          is_hidden: boolean;
+          edited_at: string | null;
+          edited_by: string | null;
+          created_at: string;
+        },
+        {
+          id?: string;
+          topic_id: string;
+          author_id?: string | null;
+          body: string;
+          reply_to?: string | null;
+          is_hidden?: boolean;
+          edited_at?: string | null;
+          edited_by?: string | null;
+        },
+        Partial<{
+          body: string;
+          reply_to: string | null;
+          is_hidden: boolean;
+          edited_at: string | null;
+          edited_by: string | null;
+        }>
+      >;
+      forum_tags: Table<
+        { id: string; name: string; created_at: string },
+        { id?: string; name: string },
+        Partial<{ name: string }>
+      >;
+      forum_topic_tags: Table<
+        { topic_id: string; tag_id: string },
+        { topic_id: string; tag_id: string },
+        Record<string, never>
+      >;
+      forum_reactions: Table<
+        { topic_id: string; profile_id: string; created_at: string },
+        { topic_id: string; profile_id: string; created_at?: string },
+        Record<string, never>
+      >;
+      forum_bookmarks: Table<
+        { topic_id: string; profile_id: string; created_at: string },
+        { topic_id: string; profile_id: string; created_at?: string },
+        Record<string, never>
+      >;
+      forum_subscriptions: Table<
+        { topic_id: string; profile_id: string; created_at: string },
+        { topic_id: string; profile_id: string; created_at?: string },
+        Record<string, never>
+      >;
+      forum_notifications: Table<
+        {
+          id: string;
+          profile_id: string;
+          actor_id: string | null;
+          topic_id: string;
+          post_id: string;
+          type: ForumNotificationType;
+          read_at: string | null;
+          created_at: string;
+        },
+        {
+          id?: string;
+          profile_id: string;
+          actor_id?: string | null;
+          topic_id: string;
+          post_id: string;
+          type: ForumNotificationType;
+          read_at?: string | null;
+          created_at?: string;
+        },
+        Partial<{ read_at: string | null }>
+      >;
+      forum_reports: Table<
+        {
+          id: string;
+          post_id: string | null;
+          reporter_id: string | null;
+          reason: string;
+          status: ForumReportStatus;
+          resolved_by: string | null;
+          resolved_at: string | null;
+          created_at: string;
+        },
+        {
+          id?: string;
+          post_id?: string | null;
+          reporter_id?: string | null;
+          reason: string;
+          status?: ForumReportStatus;
+          resolved_by?: string | null;
+          resolved_at?: string | null;
+          created_at?: string;
+        },
+        Partial<{
+          status: ForumReportStatus;
+          resolved_by: string | null;
+          resolved_at: string | null;
+        }>
+      >;
+      forum_warnings: Table<
+        { id: string; user_id: string | null; moderator_id: string | null; reason: string; created_at: string },
+        { id?: string; user_id?: string | null; moderator_id?: string | null; reason: string; created_at?: string },
+        Record<string, never>
+      >;
     };
     Views: {
       public_questions: {
@@ -622,6 +904,72 @@ export interface Database {
       is_super_admin: { Args: Record<string, never>; Returns: boolean };
       has_admin_permission: { Args: { p_module: string; p_action: string }; Returns: boolean };
       has_admin_module_access: { Args: { p_module: string }; Returns: boolean };
+      forum_storage_status: { Args: Record<string, never>; Returns: ForumStorageStatusRow[] };
+      forum_authors: { Args: { p_ids: string[] }; Returns: ForumAuthorRow[] };
+      forum_members: {
+        Args: { p_search?: string | null; p_limit?: number; p_offset?: number };
+        Returns: ForumMemberRow[];
+      };
+      forum_member_recent_posts: {
+        Args: { p_profile_id: string; p_limit?: number };
+        Returns: ForumRecentPostRow[];
+      };
+      forum_index_stats: { Args: Record<string, never>; Returns: ForumIndexStatRow[] };
+      forum_global_stats: { Args: Record<string, never>; Returns: ForumGlobalStatsRow[] };
+      forum_list_topics: {
+        Args: {
+          p_category_id?: string | null;
+          p_search?: string | null;
+          p_filter?: string | null;
+          p_type?: string | null;
+          p_list?: string | null;
+          p_tag?: string | null;
+          p_sort?: string | null;
+          p_page?: number;
+          p_size?: number;
+          p_pinned_first?: boolean;
+        };
+        Returns: ForumTopicListRow[];
+      };
+      forum_post_page: {
+        Args: { p_post_id: string; p_page_size?: number };
+        Returns: number;
+      };
+      forum_create_topic: {
+        Args: {
+          p_category_id: string;
+          p_title: string;
+          p_body: string;
+          p_type?: string;
+          p_tags?: string[];
+        };
+        Returns: string;
+      };
+      forum_create_reply: {
+        Args: { p_topic_id: string; p_body: string; p_reply_to?: string | null };
+        Returns: string;
+      };
+      forum_edit_post: {
+        Args: { p_post_id: string; p_body: string; p_title?: string | null };
+        Returns: undefined;
+      };
+      forum_moderate_topic: {
+        Args: { p_topic_id: string; p_action: string; p_value?: string | null };
+        Returns: undefined;
+      };
+      forum_set_topic_solved: {
+        Args: { p_topic_id: string; p_solved: boolean };
+        Returns: undefined;
+      };
+      forum_moderate_post: {
+        Args: { p_post_id: string; p_action: string };
+        Returns: undefined;
+      };
+      forum_delete_post: { Args: { p_post_id: string }; Returns: string };
+      forum_delete_topic: { Args: { p_topic_id: string }; Returns: undefined };
+      forum_warn_user: { Args: { p_user_id: string; p_reason: string }; Returns: string };
+      forum_report_post: { Args: { p_post_id: string; p_reason: string }; Returns: string };
+      cleanup_forum_notifications: { Args: Record<string, never>; Returns: number };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

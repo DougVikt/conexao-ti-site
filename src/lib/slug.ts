@@ -3,7 +3,14 @@ import "server-only";
 import { slugify } from "@/lib/format";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-type SlugTable = "posts" | "projects" | "courses" | "library_items" | "groups" | "question_categories";
+type SlugTable =
+  | "posts"
+  | "projects"
+  | "courses"
+  | "library_items"
+  | "groups"
+  | "question_categories"
+  | "forum_categories";
 
 /**
  * Gera um slug único no banco (verificação via service_role para enxergar
