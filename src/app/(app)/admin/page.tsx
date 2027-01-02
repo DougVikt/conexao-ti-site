@@ -311,6 +311,23 @@ export default async function AdminHomePage() {
       });
     }
   }
+  if (canRead("forum")) {
+    const open = await safeCount(() =>
+      supabase
+        .from("forum_reports")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "aberta"),
+    );
+    if (open !== null) {
+      cards.push({
+        label: "Denúncias abertas",
+        value: String(open),
+        detail: "Fórum · aguardando análise",
+        href: "/admin/forum/denuncias",
+        icon: "bi-flag",
+      });
+    }
+  }
   if (canRead("team_members")) {
     const active = await safeCount(() =>
       supabase

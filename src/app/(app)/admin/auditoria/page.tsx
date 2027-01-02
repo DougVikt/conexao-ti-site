@@ -30,6 +30,11 @@ const ENTITY_LABELS: Record<string, string> = {
   calendar_events: "Calendário",
   team_members: "Equipe",
   channels: "Canais",
+  forum_topics: "Fórum · Tópicos",
+  forum_posts: "Fórum · Mensagens",
+  forum_categories: "Fórum · Categorias",
+  forum_reports: "Fórum · Denúncias",
+  forum_warnings: "Fórum · Advertências",
 };
 
 const ENTITY_LINKS: Record<string, { href: string; label: string; icon: string }> = {
@@ -42,6 +47,11 @@ const ENTITY_LINKS: Record<string, { href: string; label: string; icon: string }
   calendar_events: { href: "/admin/calendario", label: "Ver calendário", icon: "bi-calendar3" },
   team_members: { href: "/admin/equipe", label: "Ver equipe", icon: "bi-people" },
   channels: { href: "/admin/canais", label: "Ver canais", icon: "bi-broadcast-pin" },
+  forum_topics: { href: "/admin/forum/historico", label: "Ver histórico do fórum", icon: "bi-chat-square-text" },
+  forum_posts: { href: "/admin/forum/historico", label: "Ver histórico do fórum", icon: "bi-chat-left-text" },
+  forum_categories: { href: "/admin/forum/categorias", label: "Ver categorias", icon: "bi-diagram-3" },
+  forum_reports: { href: "/admin/forum/denuncias", label: "Ver denúncias", icon: "bi-flag" },
+  forum_warnings: { href: "/admin/forum/advertencias", label: "Ver advertências", icon: "bi-exclamation-triangle" },
 };
 
 function isValidDateString(value: string): boolean {

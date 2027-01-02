@@ -22,6 +22,18 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
   "question.deleted": "Pergunta excluída",
   "support_message.updated": "Mensagem de suporte atualizada",
   "support_message.deleted": "Mensagem de suporte excluída",
+  "forum_topic.moderated": "Tópico moderado",
+  "forum_topic.moved": "Tópico movido",
+  "forum_topic.deleted": "Tópico excluído",
+  "forum_post.moderated": "Mensagem moderada",
+  "forum_post.edited": "Mensagem editada pela moderação",
+  "forum_post.deleted": "Mensagem excluída",
+  "forum_report.resolved": "Denúncia resolvida",
+  "forum_report.reopened": "Denúncia reaberta",
+  "forum_warning.created": "Advertência aplicada",
+  "forum_category.created": "Categoria do fórum criada",
+  "forum_category.updated": "Categoria do fórum atualizada",
+  "forum_category.deleted": "Categoria do fórum excluída",
   "post.soft_deleted": "Post excluído (soft delete)",
   "project.soft_deleted": "Projeto excluído (soft delete)",
 };
@@ -40,6 +52,11 @@ export const AUDIT_ENTITIES = [
   "calendar_events",
   "team_members",
   "channels",
+  "forum_topics",
+  "forum_posts",
+  "forum_categories",
+  "forum_reports",
+  "forum_warnings",
 ] as const;
 
 export interface AuditChangeInput {
