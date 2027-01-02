@@ -1,0 +1,55 @@
+{
+  "_AVISO": "DADOS FICTÍCIOS, SOMENTE PARA TESTES. Em produção este arquivo será substituído por um banco de dados Supabase (PostgreSQL + Auth + RLS).",
+  "senhaDeTeste": "teste123",
+  "users": [
+    { "id": 1, "username": "admin_teste", "email": "admin@forum.test", "role": "admin", "bio": "Conta de teste com acesso de administrador.", "signature": "[i]Conta de teste[/i]", "avatar": "", "created_at": "2026-10-01T12:00:00Z", "confirmed": true },
+    { "id": 2, "username": "moderador_teste", "email": "moderador@forum.test", "role": "moderator", "bio": "Conta de teste de moderação.", "signature": "", "avatar": "", "created_at": "2026-10-05T12:00:00Z", "confirmed": true },
+    { "id": 3, "username": "membro_teste", "email": "membro@forum.test", "role": "member", "bio": "Estudante (conta de teste).", "signature": "Estudando ADS", "avatar": "", "created_at": "2026-11-02T12:00:00Z", "confirmed": true }
+  ],
+  "categories": [
+    { "id": 1, "parent_id": null, "position": 1, "name": "Comunidade", "description": "" },
+    { "id": 2, "parent_id": null, "position": 2, "name": "Tecnologia", "description": "" },
+    { "id": 3, "parent_id": null, "position": 3, "name": "Vida acadêmica", "description": "" },
+    { "id": 4, "parent_id": null, "position": 4, "name": "Projetos", "description": "" },
+    { "id": 5, "parent_id": null, "position": 5, "name": "Carreira", "description": "" },
+
+    { "id": 11, "parent_id": 1, "position": 1, "name": "Avisos e comunicados", "description": "Comunicados oficiais da comunidade.", "staff_only": true, "rules": "Somente a equipe abre tópicos aqui." },
+    { "id": 12, "parent_id": 1, "position": 2, "name": "Apresentação dos membros", "description": "Chegou agora? Apresente-se." },
+    { "id": 13, "parent_id": 1, "position": 3, "name": "Dúvidas gerais", "description": "Perguntas que não cabem em outro fórum." },
+    { "id": 14, "parent_id": 1, "position": 4, "name": "Sugestões para o site", "description": "Ideias para melhorar a Conexão TI." },
+
+    { "id": 21, "parent_id": 2, "position": 1, "name": "Programação", "description": "Lógica, linguagens e algoritmos." },
+    { "id": 22, "parent_id": 2, "position": 2, "name": "Desenvolvimento Web", "description": "Front-end, back-end e APIs." },
+    { "id": 23, "parent_id": 2, "position": 3, "name": "Desenvolvimento Mobile", "description": "Android, iOS e multiplataforma." },
+    { "id": 24, "parent_id": 2, "position": 4, "name": "Banco de Dados", "description": "Modelagem, SQL e NoSQL." },
+    { "id": 25, "parent_id": 2, "position": 5, "name": "Inteligência Artificial", "description": "Aprendizado de máquina e aplicações." },
+    { "id": 26, "parent_id": 2, "position": 6, "name": "Hardware e Software", "description": "Montagem, sistemas e ferramentas." },
+    { "id": 27, "parent_id": 2, "position": 7, "name": "Redes e Segurança", "description": "Infraestrutura, redes e proteção." },
+
+    { "id": 31, "parent_id": 3, "position": 1, "name": "Faculdade e disciplinas", "description": "Formação e matérias." },
+    { "id": 32, "parent_id": 3, "position": 2, "name": "Provas e atividades", "description": "Datas, conteúdos e preparação." },
+    { "id": 33, "parent_id": 3, "position": 3, "name": "Trabalhos acadêmicos", "description": "Orientação sobre trabalhos." },
+    { "id": 34, "parent_id": 3, "position": 4, "name": "Materiais de estudo", "description": "Discussões e recomendações sobre os materiais da Biblioteca." },
+    { "id": 35, "parent_id": 3, "position": 5, "name": "Grupos de estudo", "description": "Encontre colegas para estudar." },
+
+    { "id": 41, "parent_id": 4, "position": 1, "name": "Projetos pessoais", "description": "Mostre o que você está construindo." },
+    { "id": 42, "parent_id": 4, "position": 2, "name": "Projetos acadêmicos", "description": "Projetos da faculdade." },
+    { "id": 43, "parent_id": 4, "position": 3, "name": "GitHub e código aberto", "description": "Repositórios e contribuições." },
+    { "id": 44, "parent_id": 4, "position": 4, "name": "Avaliação de projetos", "description": "Peça e dê feedback." },
+
+    { "id": 51, "parent_id": 5, "position": 1, "name": "Estágios e empregos", "description": "Vagas e processos seletivos." },
+    { "id": 52, "parent_id": 5, "position": 2, "name": "Currículo e portfólio", "description": "Como se apresentar." },
+    { "id": 53, "parent_id": 5, "position": 3, "name": "Certificações", "description": "Provas e certificados." },
+    { "id": 54, "parent_id": 5, "position": 4, "name": "Mercado de trabalho", "description": "Tendências e experiências." },
+    { "id": 55, "parent_id": 5, "position": 5, "name": "Dicas profissionais", "description": "Aprendizados para a carreira." }
+  ],
+  "topics": [
+    { "id": 1, "category_id": 11, "author_id": 1, "title": "[Teste] Bem-vindo ao Fórum Conexão TI", "type": "discussao", "tags": ["regras"], "pinned": true, "announcement": true, "views": 0, "created_at": "2026-12-01T13:00:00Z" },
+    { "id": 2, "category_id": 22, "author_id": 3, "title": "[Teste] Como centralizar uma div?", "type": "duvida", "tags": ["css", "html"], "views": 0, "created_at": "2026-12-10T18:30:00Z" }
+  ],
+  "posts": [
+    { "id": 1, "topic_id": 1, "author_id": 1, "body": "Este é um tópico de [b]demonstração[/b].\n[list]\n[*]Respeite os colegas\n[*]Use o fórum certo para cada assunto\n[/list]", "created_at": "2026-12-01T13:00:00Z" },
+    { "id": 2, "topic_id": 2, "author_id": 3, "body": "Tentei assim e não funcionou:\n[code=css].caixa {\n  text-align: center;\n}[/code]", "created_at": "2026-12-10T18:30:00Z" },
+    { "id": 3, "topic_id": 2, "author_id": 2, "reply_to": 2, "body": "[quote=membro_teste]Tentei assim e não funcionou[/quote]\nNo elemento pai, use:\n[code=css].pai {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}[/code]", "created_at": "2026-12-10T19:05:00Z" }
+  ]
+}
