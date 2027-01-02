@@ -7,10 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "testSupa": "npx tsx tests/testSupabase.ts",
+    "testBB2": "npx tsx tests/testBlackblaze.ts",
+    "testBB-file": "npx tsx tests/testBB-down-upload.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.900.0",
+    "@aws-sdk/client-s3": "^3.1200.0",
     "@aws-sdk/s3-request-presigner": "^3.900.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.90.0",
@@ -30,6 +33,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
