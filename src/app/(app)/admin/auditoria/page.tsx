@@ -22,6 +22,7 @@ const ENTITY_LABELS: Record<string, string> = {
   access_keys: "Chaves de acesso",
   groups: "Grupos",
   questions: "Dúvidas",
+  support_messages: "Suporte e feedback",
   posts: "Posts",
   projects: "Projetos",
   library_items: "Biblioteca",
@@ -33,6 +34,7 @@ const ENTITY_LABELS: Record<string, string> = {
 
 const ENTITY_LINKS: Record<string, { href: string; label: string; icon: string }> = {
   questions: { href: "/admin/perguntas", label: "Ver dúvidas", icon: "bi-patch-question" },
+  support_messages: { href: "/admin/suporte", label: "Ver suporte", icon: "bi-life-preserver" },
   posts: { href: "/admin/posts", label: "Ver posts", icon: "bi-file-earmark-richtext" },
   projects: { href: "/admin/projetos", label: "Ver projetos", icon: "bi-diagram-3" },
   library_items: { href: "/admin/biblioteca", label: "Ver biblioteca", icon: "bi-journal-bookmark" },
