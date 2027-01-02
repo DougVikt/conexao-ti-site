@@ -44,6 +44,12 @@ const QUICK_LINKS = [
     title: "Dúvidas",
     description: "Consulte o FAQ ou envie sua pergunta.",
   },
+  {
+    href: "/inicio/forum",
+    icon: "bi-chat-square-text",
+    title: "Fórum",
+    description: "Tópicos, respostas e discussões da comunidade.",
+  },
 ] as const;
 
 export default async function InicioPage() {
@@ -196,7 +202,7 @@ export default async function InicioPage() {
         <h2 id="acesso-rapido-title" className="mb-3 font-title text-lg font-bold text-white">
           Acesso rápido
         </h2>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {QUICK_LINKS.map((item) => (
             <Link
               key={item.href}

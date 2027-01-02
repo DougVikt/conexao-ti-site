@@ -8,6 +8,10 @@ import { loadAdminPermissions } from "@/lib/auth/permissions-server";
 import { getIdlePolicy } from "@/lib/auth/session-policy";
 import { requireActiveProfileOrRedirect } from "@/lib/auth/session";
 import {
+  getOpenForumReportsCount,
+  getUnreadForumNotificationsCount,
+} from "@/lib/data/forum";
+import {
   getPendingAdminsCount,
   getPendingQuestionsCount,
   getPendingSupportCount,
@@ -33,15 +37,26 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const canSeePendingQuestions =
     isAdmin && canAccessModule(profile.profileType, permissions, "questions");
   const canManageSupport = isAdmin && canAccessModule(profile.profileType, permissions, "support");
+  const canManageForum = isAdmin && canAccessModule(profile.profileType, permissions, "forum");
 
-  const [unreadNotices, pendingQuestions, pendingSupport, pendingAdmins] = await Promise.all([
-    getUnreadNoticesCount(profile.id),
-    canSeePendingQuestions ? getPendingQuestionsCount() : Promise.resolve(0),
-    canManageSupport ? getPendingSupportCount() : Promise.resolve(0),
-    isSuperAdmin ? getPendingAdminsCount() : Promise.resolve(0),
-  ]);
+  const [unreadNotices, pendingQuestions, pendingSupport, pendingAdmins, unreadForumNotifications, openForumReports] =
+    await Promise.all([
+      getUnreadNoticesCount(profile.id),
+      canSeePendingQuestions ? getPendingQuestionsCount() : Promise.resolve(0),
+      canManageSupport ? getPendingSupportCount() : Promise.resolve(0),
+      isSuperAdmin ? getPendingAdminsCount() : Promise.resolve(0),
+      getUnreadForumNotificationsCount(profile.id),
+      canManageForum ? getOpenForumReportsCount() : Promise.resolve(0),
+    ]);
 
-  const badges: NavBadges = { unreadNotices, pendingQuestions, pendingSupport, pendingAdmins };
+  const badges: NavBadges = {
+    unreadNotices,
+    pendingQuestions,
+    pendingSupport,
+    pendingAdmins,
+    unreadForumNotifications,
+    openForumReports,
+  };
   const memberNav = buildMemberNav({
     isAdmin,
     badges,

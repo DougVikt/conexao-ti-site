@@ -7,6 +7,8 @@ export interface NavBadges {
   pendingQuestions: number;
   pendingSupport: number;
   pendingAdmins: number;
+  unreadForumNotifications: number;
+  openForumReports: number;
 }
 
 function plural(count: number, singular: string, pluralForm: string): string {
@@ -45,6 +47,22 @@ export function pendingAdminsBadge(count: number): ShellBadge {
   };
 }
 
+export function unreadForumBadge(count: number): ShellBadge {
+  return {
+    count,
+    kind: "pending",
+    label: `Fórum: ${count} ${plural(count, "notificação não lida", "notificações não lidas")}`,
+  };
+}
+
+export function openForumReportsBadge(count: number): ShellBadge {
+  return {
+    count,
+    kind: "pending",
+    label: `Fórum: ${count} ${plural(count, "denúncia aberta", "denúncias abertas")}`,
+  };
+}
+
 /** Navegação contextual da área de membro (seção 6.3-A). */
 export function buildMemberNav(input: {
   isAdmin: boolean;
@@ -69,6 +87,12 @@ export function buildMemberNav(input: {
         { href: "/inicio/biblioteca", label: "Biblioteca", icon: "bi-journal-bookmark" },
         { href: "/inicio/calendario", label: "Calendário", icon: "bi-calendar3" },
         { href: "/inicio/duvidas", label: "Dúvidas", icon: "bi-patch-question" },
+        {
+          href: "/inicio/forum",
+          label: "Fórum",
+          icon: "bi-chat-square-text",
+          badge: badges.unreadForumNotifications > 0 ? unreadForumBadge(badges.unreadForumNotifications) : undefined,
+        },
       ],
     },
     {
@@ -112,6 +136,7 @@ const ADMIN_MODULE_ORDER: AdminModule[] = [
   "notices",
   "questions",
   "support",
+  "forum",
   "calendar",
 ];
 
@@ -145,7 +170,9 @@ export function buildAdminNav(input: {
           ? pendingQuestionsBadge(badges.pendingQuestions)
           : moduleKey === "support" && badges.pendingSupport > 0
             ? pendingSupportBadge(badges.pendingSupport)
-            : undefined,
+            : moduleKey === "forum" && badges.openForumReports > 0
+              ? openForumReportsBadge(badges.openForumReports)
+              : undefined,
     });
   }
 
@@ -164,7 +191,7 @@ export function buildAdminNav(input: {
     {
       label: "Comunidade",
       items: contentItems.filter((item) =>
-        ["/admin/avisos", "/admin/perguntas", "/admin/suporte"].includes(item.href),
+        ["/admin/avisos", "/admin/perguntas", "/admin/suporte", "/admin/forum"].includes(item.href),
       ),
     },
   ].filter((group) => group.items.length > 0);
