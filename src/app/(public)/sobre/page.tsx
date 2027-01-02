@@ -41,7 +41,8 @@ const WHAT_YOU_FIND = [
   {
     icon: "bi-calendar-event",
     title: "Área de membros",
-    description: "Com uma conta ativa: calendário, avisos, biblioteca, envio de perguntas e seus próprios projetos.",
+    description:
+      "Com uma conta ativa: fórum, calendário, avisos, biblioteca, envio de perguntas e seus próprios projetos.",
     href: "/login",
   },
 ];
